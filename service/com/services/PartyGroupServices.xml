@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<services xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:noNamespaceSchemaLocation="http://moqui.org/xsd/service-definition-3.xsd">
+
+    <!-- ========== PartyGroup Services ========== -->
+
+    <service verb="create" noun="PartyGroup" type="inline">
+        <description>Create a new PartyGroup (also creates the parent Party record)</description>
+        <in-parameters>
+            <parameter name="partyId"/>
+            <parameter name="groupName" required="true"/>
+            <parameter name="groupDescription"/>
+        </in-parameters>
+        <out-parameters>
+            <parameter name="partyId"/>
+        </out-parameters>
+        <actions>
+            <if condition="!partyId">
+                <set field="partyId" from="ec.entity.sequencedIdPrimary('com.party.Party', null, null)"/>
+            </if>
+            <service-call name="create#com.party.Party"
+                          in-map="[partyId:partyId, partyTypeEnumId:'PARTY_GROUP', createDate:ec.user.nowTimestamp]"/>
+            <service-call name="create#com.party.PartyGroup" in-map="context" out-map="context"/>
+        </actions>
+    </service>
+
+    <service verb="update" noun="PartyGroup" type="inline">
+        <description>Update an existing PartyGroup record</description>
+        <in-parameters>
+            <parameter name="partyId" required="true"/>
+            <parameter name="groupName"/>
+            <parameter name="groupDescription"/>
+        </in-parameters>
+        <actions>
+            <service-call name="update#com.party.PartyGroup" in-map="context"/>
+        </actions>
+    </service>
+
+    <service verb="delete" noun="PartyGroup" type="inline">
+        <description>Delete a PartyGroup and its parent Party record</description>
+        <in-parameters>
+            <parameter name="partyId" required="true"/>
+        </in-parameters>
+        <actions>
+            <service-call name="delete#com.party.PartyGroup" in-map="context"/>
+            <service-call name="delete#com.party.Party" in-map="context"/>
+        </actions>
+    </service>
+
+    <service verb="find" noun="PartyGroupList" type="inline">
+        <description>Find all PartyGroup records</description>
+        <out-parameters>
+            <parameter name="partyGroupList" type="List"/>
+        </out-parameters>
+        <actions>
+            <entity-find entity-name="com.party.PartyGroup" list="partyGroupList">
+                <order-by field-name="groupName"/>
+            </entity-find>
+        </actions>
+    </service>
+
+</services>

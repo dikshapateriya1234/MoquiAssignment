@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<entity-facade-xml type="seed">
+
+    <!-- Security Group for Party Module -->
+    <moqui.security.UserGroup userGroupId="PARTY_ADMIN" description="Party Module Administrator"/>
+    <moqui.security.UserGroup userGroupId="PARTY_USER" description="Party Module User"/>
+
+    <!-- Artifact Group -->
+    <moqui.security.ArtifactGroup artifactGroupId="PARTY_VIEW" description="Party View Access"/>
+    <moqui.security.ArtifactGroup artifactGroupId="PARTY_EDIT" description="Party Edit Access"/>
+
+    <!-- Artifact Group Members - Screens -->
+    <moqui.security.ArtifactGroupMember artifactGroupId="PARTY_VIEW" artifactName="component://party/screen/PartyScreenManagement.xml"
+        artifactTypeEnumId="AT_XML_SCREEN" inheritAuthz="Y"/>
+    <moqui.security.ArtifactGroupMember artifactGroupId="PARTY_EDIT" artifactName="component://party/screen/PartyScreenManagement.xml"
+        artifactTypeEnumId="AT_XML_SCREEN" inheritAuthz="Y"/>
+
+    <!-- Authorization -->
+    <moqui.security.ArtifactAuthz artifactAuthzId="PARTY_VIEW_AUTHZ" userGroupId="PARTY_USER"
+        artifactGroupId="PARTY_VIEW" authzTypeEnumId="AT_XML_SCREEN" authzActionEnumId="AUTHZA_VIEW"/>
+    <moqui.security.ArtifactAuthz artifactAuthzId="PARTY_EDIT_AUTHZ" userGroupId="PARTY_ADMIN"
+        artifactGroupId="PARTY_EDIT" authzTypeEnumId="AT_XML_SCREEN" authzActionEnumId="AUTHZA_ALL"/>
+
+</entity-facade-xml>

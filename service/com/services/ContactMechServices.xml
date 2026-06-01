@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<services xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:noNamespaceSchemaLocation="http://moqui.org/xsd/service-definition-3.xsd">
+
+    <!-- ========== ContactMech Services ========== -->
+
+    <service verb="create" noun="ContactMech" type="inline">
+        <description>Create a new ContactMech record</description>
+        <in-parameters>
+            <parameter name="contactMechId"/>
+            <parameter name="contactMechTypeEnumId" required="true"/>
+            <parameter name="infoString" required="true"/>
+        </in-parameters>
+        <out-parameters>
+            <parameter name="contactMechId"/>
+        </out-parameters>
+        <actions>
+            <if condition="!contactMechId">
+                <set field="contactMechId" from="ec.entity.sequencedIdPrimary('com.party.ContactMech', null, null)"/>
+            </if>
+            <service-call name="create#com.party.ContactMech" in-map="context" out-map="context"/>
+        </actions>
+    </service>
+
+    <service verb="update" noun="ContactMech" type="inline">
+        <description>Update an existing ContactMech record</description>
+        <in-parameters>
+            <parameter name="contactMechId" required="true"/>
+            <parameter name="contactMechTypeEnumId"/>
+            <parameter name="infoString"/>
+        </in-parameters>
+        <actions>
+            <service-call name="update#com.party.ContactMech" in-map="context"/>
+        </actions>
+    </service>
+
+    <service verb="delete" noun="ContactMech" type="inline">
+        <description>Delete a ContactMech record</description>
+        <in-parameters>
+            <parameter name="contactMechId" required="true"/>
+        </in-parameters>
+        <actions>
+            <service-call name="delete#com.party.ContactMech" in-map="context"/>
+        </actions>
+    </service>
+
+    <service verb="find" noun="ContactMechList" type="inline">
+        <description>Find all ContactMech records</description>
+        <out-parameters>
+            <parameter name="contactMechList" type="List"/>
+        </out-parameters>
+        <actions>
+            <entity-find entity-name="com.party.ContactMech" list="contactMechList">
+                <order-by field-name="contactMechId"/>
+            </entity-find>
+        </actions>
+    </service>
+
+    <!-- ========== PartyContactMech Services ========== -->
+
+    <service verb="create" noun="PartyContactMech" type="inline">
+        <description>Link a ContactMech to a Party</description>
+        <in-parameters>
+            <parameter name="partyId" required="true"/>
+            <parameter name="contactMechId" required="true"/>
+            <parameter name="fromDate" type="Timestamp"/>
+            <parameter name="thruDate" type="Timestamp"/>
+            <parameter name="allowSolicitation"/>
+            <parameter name="extension"/>
+        </in-parameters>
+        <actions>
+            <if condition="!fromDate"><set field="fromDate" from="ec.user.nowTimestamp"/></if>
+            <service-call name="create#com.party.PartyContactMech" in-map="context"/>
+        </actions>
+    </service>
+
+    <service verb="delete" noun="PartyContactMech" type="inline">
+        <description>Remove a ContactMech link from a Party</description>
+        <in-parameters>
+            <parameter name="partyId" required="true"/>
+            <parameter name="contactMechId" required="true"/>
+            <parameter name="fromDate" type="Timestamp" required="true"/>
+        </in-parameters>
+        <actions>
+            <service-call name="delete#com.party.PartyContactMech" in-map="context"/>
+        </actions>
+    </service>
+
+</services>

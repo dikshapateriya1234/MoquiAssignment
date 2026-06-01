@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<screen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="http://moqui.org/xsd/xml-screen-3.xsd"
+        default-menu-title="Party Management" default-menu-index="1">
+
+    <subscreens>
+        <subscreens-item name="Party" menu-title="Party" menu-index="1"
+                         location="component://party/screen/PartyScreenManagement/Party.xml"/>
+        <subscreens-item name="Person" menu-title="Person" menu-index="2"
+                         location="component://party/screen/PartyScreenManagement/Person.xml"/>
+        <subscreens-item name="PartyGroup" menu-title="Party Group" menu-index="3"
+                         location="component://party/screen/PartyScreenManagement/PartyGroup.xml"/>
+        <subscreens-item name="ContactMech" menu-title="Contact Mech" menu-index="4"
+                         location="component://party/screen/PartyScreenManagement/ContactMech.xml"/>
+    </subscreens>
+
+    <widgets>
+        <render-mode><text type="any" location="component://party/screen/PartyScreenManagement.html"/></render-mode>
+        <subscreens-panel type="tab" id="party-tabs"/>
+    </widgets>
+
+</screen>

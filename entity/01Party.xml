@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<entities xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:noNamespaceSchemaLocation="http://moqui.org/xsd/entity-definition-3.xsd">
+
+    <!--    this is our master entity means it exist completely independent-->
+    <entity entity-name="Party" package="com.party">
+        <field name="partyId" type="id" is-pk="true"/>
+        <field name="partyTypeEnumId" type="id"/>
+        <field name="createDate" type="date-time"/>
+
+        <!--    Enum for partyTypeEnumId  in Party  -->
+        <relationship type="one" title="PartyType" related="moqui.basic.Enumeration">
+            <key-map field-name="partyTypeEnumId" related="enumId"/>
+        </relationship>
+
+        <!--
+           A Party has many Person PartyGroup PartyContactMech...
+           When deleting Party deletes all the Person, PartyGroup, PartyContactMech...
+        -->
+        <relationship type="many" related="com.party.Person">
+            <key-map field-name="partyId"/>
+        </relationship>
+        <relationship type="many" related="com.party.PartyGroup">
+            <key-map field-name="partyId"/>
+        </relationship>
+        <relationship type="many" related="com.party.PartyContactMech">
+            <key-map field-name="partyId"/>
+        </relationship>
+
+        <seed-data>
+            <moqui.basic.EnumerationType description="Party Type" enumTypeId="PartyType"/>
+            <moqui.basic.Enumeration enumId="PERSON" enumTypeId="PartyType" description="Person"/>
+            <moqui.basic.Enumeration enumId="PARTY_GROUP" enumTypeId="PartyType" description="Party Group"/>
+        </seed-data>
+    </entity>
+
+</entities>

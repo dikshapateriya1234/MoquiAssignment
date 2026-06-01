@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<services xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:noNamespaceSchemaLocation="http://moqui.org/xsd/service-definition-3.xsd">
+
+    <!-- ========== Person Services ========== -->
+
+    <service verb="create" noun="Person" type="inline">
+        <description>Create a new Person (also creates the parent Party record)</description>
+        <in-parameters>
+            <parameter name="partyId"/>
+            <parameter name="firstName" required="true"/>
+            <parameter name="lastName" required="true"/>
+            <parameter name="gender"/>
+            <parameter name="birthDate" type="Date"/>
+        </in-parameters>
+        <out-parameters>
+            <parameter name="partyId"/>
+        </out-parameters>
+        <actions>
+            <!-- Auto-generate partyId if not provided -->
+            <if condition="!partyId">
+                <set field="partyId" from="ec.entity.sequencedIdPrimary('com.party.Party', null, null)"/>
+            </if>
+            <!-- Create parent Party first -->
+            <service-call name="create#com.party.Party"
+                          in-map="[partyId:partyId, partyTypeEnumId:'PERSON', createDate:ec.user.nowTimestamp]"/>
+            <!-- Create Person record -->
+            <service-call name="create#com.party.Person" in-map="context" out-map="context"/>
+        </actions>
+    </service>
+
+    <service verb="update" noun="Person" type="inline">
+        <description>Update an existing Person record</description>
+        <in-parameters>
+            <parameter name="partyId" required="true"/>
+            <parameter name="firstName"/>
+            <parameter name="lastName"/>
+            <parameter name="gender"/>
+            <parameter name="birthDate" type="Date"/>
+        </in-parameters>
+        <actions>
+            <service-call name="update#com.party.Person" in-map="context"/>
+        </actions>
+    </service>
+
+    <service verb="delete" noun="Person" type="inline">
+        <description>Delete a Person and its parent Party record</description>
+        <in-parameters>
+            <parameter name="partyId" required="true"/>
+        </in-parameters>
+        <actions>
+            <service-call name="delete#com.party.Person" in-map="context"/>
+            <service-call name="delete#com.party.Party" in-map="context"/>
+        </actions>
+    </service>
+
+    <service verb="find" noun="PersonList" type="inline">
+        <description>Find all Person records with Party info</description>
+        <out-parameters>
+            <parameter name="personList" type="List"/>
+        </out-parameters>
+        <actions>
+            <entity-find entity-name="com.party.Person" list="personList">
+                <order-by field-name="lastName,firstName"/>
+            </entity-find>
+        </actions>
+    </service>
+
+</services>

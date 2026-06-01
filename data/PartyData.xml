@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<entity-facade-xml type="demo">
+
+<!--    this is our Party entity data -->
+    <com.party.Party partyId="1001" partyTypeEnumId="PERSON"/>
+    <com.party.Party partyId="1002" partyTypeEnumId="PARTY_GROUP"/>
+    <com.party.Party partyId="1003" partyTypeEnumId="PARTY_GROUP"/>
+    <com.party.Party partyId="1004" partyTypeEnumId="PARTY_GROUP"/>
+    <com.party.Party partyId="1005" partyTypeEnumId="PARTY_GROUP"/>
+    <com.party.Party partyId="1008" partyTypeEnumId="PARTY_GROUP"/>
+
+<!--    this is our Person entity data -->
+    <com.party.Person partyId="1001" firstName="John" lastName="Doe" gender="M" birthDate="1990-01-15"/>
+
+<!--    this is our PartyGroup entity data -->
+    <com.party.PartyGroup partyId="1002" groupName="Acme Corp" groupDescription="Technology company"/>
+    <com.party.PartyGroup partyId="1003" groupName="Beta Ltd" groupDescription="Retail company"/>
+    <com.party.PartyGroup partyId="1004" groupName="Gamma Inc" groupDescription="Finance company"/>
+    <com.party.PartyGroup partyId="1005" groupName="Delta LLC" groupDescription="Healthcare company"/>
+    <com.party.PartyGroup partyId="1008" groupName="Epsilon Co" groupDescription="Logistics company"/>
+
+<!--    this is our ContactMech entity data -->
+    <com.party.ContactMech contactMechId="CM001" contactMechTypeEnumId="EMAIL_ADDRESS" infoString="john.doe@example.com"/>
+    <com.party.ContactMech contactMechId="CM002" contactMechTypeEnumId="TELECOM_NUMBER" infoString="555-1234"/>
+    <com.party.ContactMech contactMechId="CM003" contactMechTypeEnumId="EMAIL_ADDRESS" infoString="info@acmecorp.com"/>
+
+<!--    this is our PartyContactMech entity data -->
+    <com.party.PartyContactMech partyId="1001" contactMechId="CM001" fromDate="2024-01-01 00:00:00" allowSolicitation="Y"/>
+    <com.party.PartyContactMech partyId="1001" contactMechId="CM002" fromDate="2024-01-01 00:00:00" allowSolicitation="N"/>
+    <com.party.PartyContactMech partyId="1002" contactMechId="CM003" fromDate="2024-01-01 00:00:00" allowSolicitation="Y"/>
+
+</entity-facade-xml>

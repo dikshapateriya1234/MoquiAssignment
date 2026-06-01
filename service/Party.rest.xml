@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<resource-access xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                 xsi:noNamespaceSchemaLocation="http://moqui.org/xsd/rest-api-3.xsd"
+                 name="party" displayName="Party REST API" version="1.0.0" base="/rest/s1/party">
+
+    <!-- ========== /party ========== -->
+    <resource name="party" displayName="Party">
+        <method type="get">
+            <service name="com.services.PartyServices.find#PartyList"/>
+        </method>
+        <method type="post">
+            <service name="com.services.PartyServices.create#Party"/>
+        </method>
+
+        <resource name="{partyId}" displayName="Party by ID">
+            <method type="get">
+                <service name="com.services.PartyServices.get#Party"/>
+            </method>
+            <method type="put">
+                <service name="com.services.PartyServices.update#Party"/>
+            </method>
+            <method type="delete">
+                <service name="com.services.PartyServices.delete#Party"/>
+            </method>
+        </resource>
+    </resource>
+
+    <!-- ========== /person ========== -->
+    <resource name="person" displayName="Person">
+        <method type="get">
+            <service name="com.services.PersonServices.find#PersonList"/>
+        </method>
+        <method type="post">
+            <service name="com.services.PersonServices.create#Person"/>
+        </method>
+
+        <resource name="{partyId}" displayName="Person by ID">
+            <method type="put">
+                <service name="com.services.PersonServices.update#Person"/>
+            </method>
+            <method type="delete">
+                <service name="com.services.PersonServices.delete#Person"/>
+            </method>
+        </resource>
+    </resource>
+
+    <!-- ========== /party-group ========== -->
+    <resource name="party-group" displayName="Party Group">
+        <method type="get">
+            <service name="com.services.PartyGroupServices.find#PartyGroupList"/>
+        </method>
+        <method type="post">
+            <service name="com.services.PartyGroupServices.create#PartyGroup"/>
+        </method>
+
+        <resource name="{partyId}" displayName="Party Group by ID">
+            <method type="put">
+                <service name="com.services.PartyGroupServices.update#PartyGroup"/>
+            </method>
+            <method type="delete">
+                <service name="com.services.PartyGroupServices.delete#PartyGroup"/>
+            </method>
+        </resource>
+    </resource>
+
+    <!-- ========== /contact-mech ========== -->
+    <resource name="contact-mech" displayName="Contact Mechanism">
+        <method type="get">
+            <service name="com.services.ContactMechServices.find#ContactMechList"/>
+        </method>
+        <method type="post">
+            <service name="com.services.ContactMechServices.create#ContactMech"/>
+        </method>
+
+        <resource name="{contactMechId}" displayName="Contact Mech by ID">
+            <method type="put">
+                <service name="com.services.ContactMechServices.update#ContactMech"/>
+            </method>
+            <method type="delete">
+                <service name="com.services.ContactMechServices.delete#ContactMech"/>
+            </method>
+        </resource>
+    </resource>
+
+</resource-access>
