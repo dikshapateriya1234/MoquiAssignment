@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<entity-facade-xml type="demo">
+    <!-- A Party of type PERSON -->
+    <party.Party partyId="100" partyTypeEnumId="PERSON" createdDate="2026-06-01 12:00:00"/>
+    <party.Person partyId="100" firstName="John" lastName="Doe" dateOfBirth="1990-01-01"/>
+
+    <!-- A Party of type PARTY_GROUP -->
+    <party.Party partyId="200" partyTypeEnumId="PARTY_GROUP" createdDate="2026-06-01 12:00:00"/>
+    <party.PartyGroup partyId="200" groupName="Acme Corp" description="A cool organization"/>
+
+    <!-- A ContactMech record for email -->
+    <party.ContactMech contactMechId="CM_EMAIL_1" contactMechTypeId="EMAIL" infoString="john.doe@example.com" createdDate="2026-06-01 12:00:00"/>
+
+    <!-- A ContactMech record for phone -->
+    <party.ContactMech contactMechId="CM_PHONE_1" contactMechTypeId="TELECOM_NUMBER" infoString="+1-555-555-5555" createdDate="2026-06-01 12:00:00"/>
+
+    <!-- PartyContactMech link records -->
+    <party.PartyContactMech partyId="100" contactMechId="CM_EMAIL_1" fromDate="2026-06-01 12:00:00"/>
+    <party.PartyContactMech partyId="100" contactMechId="CM_PHONE_1" fromDate="2026-06-01 12:00:00"/>
+</entity-facade-xml>

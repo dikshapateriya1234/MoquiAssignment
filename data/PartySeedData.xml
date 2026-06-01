@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<entity-facade-xml type="seed">
+    <!-- Seed Enum Values: PERSON, PARTY_GROUP -->
+    <moqui.basic.EnumerationType description="Party Type" enumTypeId="PartyType"/>
+    <moqui.basic.Enumeration description="Person" enumId="PERSON" enumTypeId="PartyType"/>
+    <moqui.basic.Enumeration description="Party Group" enumId="PARTY_GROUP" enumTypeId="PartyType"/>
+
+    <!-- Seed Enum Values: EMAIL, TELECOM_NUMBER, POSTAL_ADDRESS -->
+    <moqui.basic.EnumerationType description="Contact Mech Type" enumTypeId="ContactMechType"/>
+    <moqui.basic.Enumeration description="Email" enumId="EMAIL" enumTypeId="ContactMechType"/>
+    <moqui.basic.Enumeration description="Telecom Number" enumId="TELECOM_NUMBER" enumTypeId="ContactMechType"/>
+    <moqui.basic.Enumeration description="Postal Address" enumId="POSTAL_ADDRESS" enumTypeId="ContactMechType"/>
+</entity-facade-xml>
