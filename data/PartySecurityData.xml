@@ -1,24 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <entity-facade-xml type="seed">
 
-    <!-- Security Group for Party Module -->
-    <moqui.security.UserGroup userGroupId="PARTY_ADMIN" description="Party Module Administrator"/>
-    <moqui.security.UserGroup userGroupId="PARTY_USER" description="Party Module User"/>
+    <!-- Artifact Group for Party Module screens -->
+    <moqui.security.ArtifactGroup artifactGroupId="PARTY_SCREENS" description="Party Module Screens"/>
 
-    <!-- Artifact Group -->
-    <moqui.security.ArtifactGroup artifactGroupId="PARTY_VIEW" description="Party View Access"/>
-    <moqui.security.ArtifactGroup artifactGroupId="PARTY_EDIT" description="Party Edit Access"/>
-
-    <!-- Artifact Group Members - Screens -->
-    <moqui.security.ArtifactGroupMember artifactGroupId="PARTY_VIEW" artifactName="component://party/screen/PartyScreenManagement.xml"
-        artifactTypeEnumId="AT_XML_SCREEN" inheritAuthz="Y"/>
-    <moqui.security.ArtifactGroupMember artifactGroupId="PARTY_EDIT" artifactName="component://party/screen/PartyScreenManagement.xml"
+    <!-- Cover the root screen with inheritAuthz so all subscreens are covered -->
+    <moqui.security.ArtifactGroupMember artifactGroupId="PARTY_SCREENS"
+        artifactName="component://party/screen/PartyScreenManagement.xml"
         artifactTypeEnumId="AT_XML_SCREEN" inheritAuthz="Y"/>
 
-    <!-- Authorization -->
-    <moqui.security.ArtifactAuthz artifactAuthzId="PARTY_VIEW_AUTHZ" userGroupId="PARTY_USER"
-        artifactGroupId="PARTY_VIEW" authzTypeEnumId="AT_XML_SCREEN" authzActionEnumId="AUTHZA_VIEW"/>
-    <moqui.security.ArtifactAuthz artifactAuthzId="PARTY_EDIT_AUTHZ" userGroupId="PARTY_ADMIN"
-        artifactGroupId="PARTY_EDIT" authzTypeEnumId="AT_XML_SCREEN" authzActionEnumId="AUTHZA_ALL"/>
+    <!-- Grant view access to ALL logged-in users -->
+    <moqui.security.ArtifactAuthz artifactAuthzId="PARTY_ALL_USERS_VIEW"
+        userGroupId="ALL_USERS" artifactGroupId="PARTY_SCREENS"
+        authzTypeEnumId="AUTHZT_ALWAYS" authzActionEnumId="AUTHZA_VIEW"/>
+
+    <!-- Grant full access to ADMIN users -->
+    <moqui.security.ArtifactAuthz artifactAuthzId="PARTY_ADMIN_ALL"
+        userGroupId="ADMIN" artifactGroupId="PARTY_SCREENS"
+        authzTypeEnumId="AUTHZT_ALWAYS" authzActionEnumId="AUTHZA_ALL"/>
 
 </entity-facade-xml>
+

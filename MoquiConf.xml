@@ -2,11 +2,11 @@
 <moqui-conf xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
             xsi:noNamespaceSchemaLocation="http://moqui.org/xsd/moqui-conf-3.xsd">
 
-    <webapp>
-        <root-screen host=".*" location="component://webroot/screen/webroot.xml">
+    <screen-facade>
+        <screen location="component://webroot/screen/webroot/apps.xml">
             <subscreens-item name="party" menu-title="Party" menu-index="9"
                              location="component://party/screen/PartyScreenManagement.xml"/>
-        </root-screen>
-    </webapp>
+        </screen>
+    </screen-facade>
 
 </moqui-conf>

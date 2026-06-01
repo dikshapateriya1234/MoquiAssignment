@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <screen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
         xsi:noNamespaceSchemaLocation="http://moqui.org/xsd/xml-screen-3.xsd"
-        default-menu-title="Party">
+        default-menu-title="Party" require-authentication="anonymous-all">
 
     <transition name="createParty">
         <service-call name="com.services.PartyServices.create#Party"/>
